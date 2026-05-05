@@ -18,6 +18,31 @@ PluginProcessor::~PluginProcessor()
 {
 }
 
+juce::AudioProcessorValueTreeState::ParameterLayout PluginProcessor::createParameterLayout()
+{
+    juce::AudioProcessorValueTreeState::ParameterLayout layout;
+
+    layout.add(std::make_unique<juce::AudioParameterFloat>(
+        "depth",
+        "Depth",
+        juce::NormalisableRange<float>(0.0f, 20.0f, 0.01f),
+        5.0f
+        ));
+    layout.add(std::make_unique<juce::AudioParameterFloat>(
+        "mix",
+        "Mix",
+        juce::NormalisableRange<float>(0.0f, 1.0f, 0.01f),
+        0.5f
+        ));
+    layout.add(std::make_unique<juce::AudioParameterFloat>(
+        "rate",
+        "Rate",
+        juce::NormalisableRange<float>(0.1f, 5.0f, 0.001f),
+        1.0f
+        ));
+
+    return layout;
+}
 //==============================================================================
 const juce::String PluginProcessor::getName() const
 {
